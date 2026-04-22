@@ -2,6 +2,7 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes"
+import EventRouter from "./routes/event.routes";
 import { connectDb } from "./db/db.connect";
 
 dotenv.config();
@@ -11,7 +12,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
 app.use(cors()); 
-app.use ("/api/auth" , authRoutes)
+app.use("/api/auth", authRoutes)
+app.use("/api/event" , EventRouter)
 
 
 app.get("/", (req: Request, res: Response) => {
